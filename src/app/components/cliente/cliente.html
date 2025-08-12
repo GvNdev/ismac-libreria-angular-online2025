@@ -1,0 +1,169 @@
+<div class="container mt-4" #clienteContainer>
+  <h2>{{ edit ? "Editar cliente" : "Agregar cliente" }}</h2>
+  <form (ngSubmit)="execSave(clienteForm)" #clienteForm="ngForm" novalidate>
+    <div class="row">
+      <div class="col-md-4 mb-2">
+        <input
+          type="number"
+          class="form-control"
+          placeholder="Cédula"
+          [(ngModel)]="cliente.identification"
+          name="identification"
+          required
+          #identification="ngModel"
+          [ngClass]="{
+            'is-invalid': identification.invalid && identification.touched
+          }"
+        />
+      </div>
+      <div class="col-md-4 mb-2">
+        <input
+          type="text"
+          class="form-control"
+          placeholder="Nombre"
+          [(ngModel)]="cliente.name"
+          name="name"
+          required
+          #name="ngModel"
+          [ngClass]="{ 'is-invalid': name.invalid && name.touched }"
+        />
+      </div>
+      <div class="col-md-4 mb-2">
+        <input
+          type="text"
+          class="form-control"
+          placeholder="Apellido"
+          [(ngModel)]="cliente.lastName"
+          name="lastName"
+          required
+          #lastName="ngModel"
+          [ngClass]="{ 'is-invalid': lastName.invalid && lastName.touched }"
+        />
+      </div>
+      <div class="col-md-6 mb-2">
+        <input
+          type="text"
+          class="form-control"
+          placeholder="Dirección"
+          [(ngModel)]="cliente.address"
+          name="address"
+          required
+          #address="ngModel"
+          [ngClass]="{ 'is-invalid': address.invalid && address.touched }"
+        />
+      </div>
+      <div class="col-md-3 mb-2">
+        <input
+          type="number"
+          class="form-control"
+          placeholder="Teléfono"
+          [(ngModel)]="cliente.phone"
+          name="phone"
+          required
+          #phone="ngModel"
+          [ngClass]="{ 'is-invalid': phone.invalid && phone.touched }"
+        />
+      </div>
+      <div class="col-md-3 mb-2">
+        <input
+          type="email"
+          class="form-control"
+          placeholder="Correo electrónico"
+          [(ngModel)]="cliente.email"
+          name="email"
+          required
+          #email="ngModel"
+          [ngClass]="{ 'is-invalid': email.invalid && email.touched }"
+        />
+      </div>
+    </div>
+    <button
+      type="submit"
+      class="btn btn-primary me-2"
+      [disabled]="clienteForm.invalid"
+    >
+      <mat-icon>{{edit ? 'edit' : 'add'}}</mat-icon>
+    </button>
+    <button
+      type="button"
+      class="btn btn-secondary"
+      *ngIf="edit"
+      (click)="editClienteCancel(clienteForm)"
+    >
+      <mat-icon>close</mat-icon>
+    </button>
+  </form>
+  <hr class="my-4" />
+  <mat-form-field appearance="fill" class="w-100">
+    <mat-label>Buscar</mat-label>
+    <input
+      matInput
+      (keyup)="findCliente($event)"
+      placeholder="Buscar cliente..."
+    />
+  </mat-form-field>
+  <div class="table-responsive">
+    <table
+      mat-table
+      [dataSource]="dataSource"
+      matSort
+      class="mat-elevation-z8 w-100"
+    >
+      <ng-container matColumnDef="idCliente">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>ID</th>
+        <td mat-cell *matCellDef="let c">{{ c.idCliente }}</td>
+      </ng-container>
+      <ng-container matColumnDef="identification">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Cédula</th>
+        <td mat-cell *matCellDef="let c">{{ c.identification }}</td>
+      </ng-container>
+      <ng-container matColumnDef="name">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Nombre</th>
+        <td mat-cell *matCellDef="let c">{{ c.name }}</td>
+      </ng-container>
+      <ng-container matColumnDef="lastName">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Apellido</th>
+        <td mat-cell *matCellDef="let c">{{ c.lastName }}</td>
+      </ng-container>
+      <ng-container matColumnDef="address">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Dirección</th>
+        <td mat-cell *matCellDef="let c">{{ c.address }}</td>
+      </ng-container>
+      <ng-container matColumnDef="phone">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Teléfono</th>
+        <td mat-cell *matCellDef="let c">{{ c.phone }}</td>
+      </ng-container>
+      <ng-container matColumnDef="email">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>
+          Correo electrónico
+        </th>
+        <td mat-cell *matCellDef="let c">{{ c.email }}</td>
+      </ng-container>
+      <ng-container matColumnDef="actions">
+        <th mat-header-cell *matHeaderCellDef> Acciones </th>
+        <td mat-cell *matCellDef="let c">
+          <div class="d-flex gap-1">
+            <button
+              class="btn btn-warning btn-sm me-1"
+              (click)="editCliente(c)"
+            >
+              <mat-icon class="me-1">edit</mat-icon>
+            </button>
+            <button
+              class="btn btn-danger btn-sm"
+              (click)="cliente = c; delete()"
+            >
+              <mat-icon class="me-1">delete</mat-icon>
+            </button>
+          </div>
+        </td>
+      </ng-container>
+      <tr mat-header-row *matHeaderRowDef="headerCol"></tr>
+      <tr mat-row *matRowDef="let row; columns: headerCol"></tr>
+    </table>
+    <mat-paginator
+      [pageSizeOptions]="[5, 10, 25]"
+      showFirstLastButtons
+    ></mat-paginator>
+  </div>
+</div>
